@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Aanvraag — demo v2</title>
+<style>
+  :root{--ink:#17202a;--muted:#5b6b7a;--line:#d9e2ea;--bg:#f5f8fa;--card:#fff;--accent:#0b6e4f;--accent2:#e8f4ef;--warn:#8a5a00;--warnbg:#fff4d6;--danger:#9b1c1c;--dangerbg:#fdecec}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#102a43;color:#fff;padding:26px 20px} header h1{margin:0 0 8px;font-size:26px} header p{margin:0;opacity:.88;max-width:860px;line-height:1.5}
+  main{max-width:980px;margin:0 auto;padding:20px}
+  .note{background:var(--warnbg);border:1px solid #ecd28a;color:#5c4300;border-radius:12px;padding:12px 14px;margin:16px 0;line-height:1.45}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+  h2{margin:0 0 6px;font-size:22px} h3{margin:20px 0 8px;font-size:17px}
+  .sub{color:var(--muted);line-height:1.5}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;margin:14px 0 6px}
+  select,input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400} .check input{width:auto;margin-top:3px}
+  .preview{background:#0f241c;color:#eafff3;border-radius:14px;padding:16px;white-space:pre-wrap;line-height:1.55;min-height:180px}
+  .verdict{background:var(--accent2);border:1px solid #bfe3d2;border-radius:12px;padding:12px 14px;line-height:1.5}
+  .verdict.warn{background:var(--warnbg);border-color:#ecd28a}
+  .verdict.danger{background:var(--dangerbg);border-color:#f3b8b8;color:var(--danger);font-weight:600}
+  .small{font-size:13px;color:var(--muted);line-height:1.5}
+  .send{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;border:none;border-radius:999px;padding:12px 20px;font-size:16px;cursor:pointer;text-decoration:none}
+  .send[aria-disabled="true"]{background:#9db8ad;pointer-events:none}
+  .hp{position:absolute;left:-9999px;top:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="bizTitle">Aanvraag indienen</h1>
+  <p id="bizSub">Beschrijf uw probleem in twee minuten. U ontvangt daarna een WhatsApp-bericht dat u met één tik verstuurt, met uw foto's erbij.</p>
+</header>
+<main>
+  <div class="note"><strong>Demo v2:</strong> fictief bedrijf, synthetische gegevens. Er wordt niets automatisch verzonden of bewaard; verzenden gebeurt alleen als u zelf op de WhatsApp-knop tikt.</div>
+
+  <div class="card" style="border-color:#f3b8b8;background:#fdecec"><h2>Onmiddellijk gevaar?</h2><p class="sub">Brand, rook, CO-vermoeden of gewonden: ga naar buiten en bel <a href="tel:112"><strong>112</strong></a>. Gasgeur: bel uw netbeheerder — Fluvius <a href="tel:080065065">0800 65 065</a>, Sibelga <a href="tel:080019400">0800 19 400</a>, ORES <a href="tel:080087087">0800 87 087</a>. Vul daarna pas dit formulier in.</p></div>
+  <div class="card">
+    <h2>Uw aanvraag</h2>
+    <div class="grid">
+      <div>
+        <label for="problem">Wat is het probleem?</label>
+        <select id="problem">
+          <option value="Lekkage">Lekkage</option>
+          <option value="Verstopping">Verstopping</option>
+          <option value="Geen warm water / verwarming valt uit">Geen warm water / verwarming valt uit</option>
+          <option value="Onderhoud cv-ketel">Onderhoud cv-ketel</option>
+          <option value="Elektrische herstelling">Elektrische herstelling</option>
+          <option value="Herkeuring elektrische installatie">Herkeuring elektrische installatie</option>
+          <option value="Andere vraag">Andere vraag</option>
+        </select>
+
+        <label>Is er onmiddellijk gevaar?</label>
+        <label class="check"><input type="checkbox" id="dangerGas"> Ik ruik gas</label>
+        <label class="check"><input type="checkbox" id="dangerFire"> Vonken, rook of brandgeur</label>
+        <label class="check"><input type="checkbox" id="dangerWater"> Water bij elektriciteit / zekeringkast</label>
+        <label class="check"><input type="checkbox" id="dangerCO"> Hoofdpijn, duizeligheid of misselijkheid bij verwarming (mogelijk CO)</label>
+        <label class="check"><input type="checkbox" id="dangerPerson"> Iemand is in gevaar of gewond</label>
+
+        <label for="urgency">Hoe dringend is het?</label>
+        <select id="urgency">
+          <option value="spoed">Spoed — water loopt nu / geen verwarming</option>
+          <option value="vandaag">Vandaag of morgen</option>
+          <option value="week" selected>Deze week</option>
+          <option value="planning">Geen haast — planning</option>
+        </select>
+
+        <label for="postcode">Postcode (4 cijfers)</label>
+        <input id="postcode" inputmode="numeric" maxlength="4" value="2170">
+        <label for="gemeente">Gemeente</label>
+        <input id="gemeente" value="Merksem" maxlength="60">
+
+        <label class="check"><input type="checkbox" id="photos" checked> Ik voeg in WhatsApp 2–3 foto's toe (overzicht, detail, typeplaatje of keuringsverslag)</label>
+        <label class="check"><input type="checkbox" id="access" checked> Hoofdkraan / zekeringkast is bereikbaar</label>
+
+        <label for="when">Wanneer bent u thuis?</label>
+        <input id="when" value="morgen tussen 9u en 12u, of donderdag na 17u" maxlength="80">
+
+        <label for="name">Uw naam</label>
+        <input id="name" value="Jan Peeters" autocomplete="name" maxlength="60">
+        <label for="phone">Uw telefoonnummer</label>
+        <input id="phone" type="tel" value="0470 00 00 00" autocomplete="tel" inputmode="tel" maxlength="20">
+
+        <label class="check"><input type="checkbox" id="consent"> Ik ga akkoord dat deze gegevens gebruikt worden om mijn aanvraag te behandelen.</label>
+        <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <div>
+        <h3>Bericht dat het bedrijf ontvangt</h3>
+        <div class="preview" id="preview"></div>
+        <h3>Kwalificatie</h3>
+        <div class="verdict" id="verdict" role="status"></div>
+        <a class="send" id="sendBtn" href="#" target="_blank" rel="noopener">Verstuur via WhatsApp</a>
+        <p class="small">Foto's voegt u in WhatsApp zelf toe aan het bericht — dat is de snelste en veiligste manier: ze gaan rechtstreeks naar het bedrijf, zonder tussenopslag. Uw gegevens worden nergens anders bewaard.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+/* ===== Per-client configuration: change only this block to deploy a new client ===== */
+const CLIENT = {
+  name: "De Vos Verwarming & Sanitair",
+  town: "Merksem",
+  whatsapp: "",              // e.g. "32470000000" — empty = demo mode, send button disabled
+  zonePrefixes: ["20","21","26"],  // postcode prefixes served
+  workHours: "ma–vr 8u–18u"
+};
+/* =================================================================================== */
+const $ = id => document.getElementById(id);
+const startedAt = Date.now();
+$('bizTitle').textContent = "Aanvraag — " + CLIENT.name;
+
+function classify(d){
+  if(d.dangerPerson || d.dangerFire || d.dangerCO) return {level:"danger", text:"ONMIDDELLIJK GEVAAR (brand/CO/gewonden): ga naar buiten, bel 112. Wacht niet op een antwoord via dit formulier. Verlaat indien nodig het gebouw."};
+  if(d.dangerGas) return {level:"danger", text:"GASGEUR: draai de gaskraan dicht als dat veilig kan, verlucht, gebruik geen elektrische schakelaars en bel de gasnoodlijn van uw netbeheerder (Fluvius 0800 65 065, Sibelga 0800 19 400, ORES 0800 87 087). Bij gevaar: 112."};
+  if(d.dangerWater) return {level:"danger", text:"WATER BIJ ELEKTRICITEIT: raak niets aan, schakel indien veilig de stroom uit via de hoofdzekering en bel het bedrijf of 112 bij gevaar."};
+  if(!/^\d{4}$/.test(d.postcode)) return {level:"warn", text:"Onvolledig: postcode ontbreekt of is ongeldig (4 cijfers). Vraag de postcode vóór u plant."};
+  if(!CLIENT.zonePrefixes.some(p=>d.postcode.startsWith(p))) return {level:"warn", text:"Buiten werkzone ("+d.postcode+"): stuur het vriendelijke afwijzingssjabloon of vraag een verplaatsingsvergoeding. Plan geen bezoek zonder afspraak hierover."};
+  if(d.urgency==="spoed" && d.photos) return {level:"ok", text:"Prioriteit: bel binnen 15 minuten tijdens werkuren ("+CLIENT.workHours+"). Spoed + foto's + postcode: u kunt meteen inschatten of u vertrekt en wat u meeneemt."};
+  if(d.urgency==="spoed" && !d.photos) return {level:"warn", text:"Prioriteit: bel nu, vraag foto's tijdens het gesprek. Spoed zonder foto's mag nooit in de wachtrij belanden."};
+  if(!d.photos) return {level:"warn", text:"Eerst info vragen: stuur het sjabloon dat om 2–3 foto's vraagt. Zo vermijdt u een verplaatsing zonder te weten wat er speelt."};
+  if(d.urgency==="planning") return {level:"ok", text:"Planbaar: stel twee bezoekmomenten voor en geef een richtprijs. Alle info om voorbereid te komen is aanwezig."};
+  return {level:"ok", text:"Planbaar deze week: bevestig een moment en geef een richtprijs. Alle info is aanwezig."};
+}
+
+function render(){
+  const d = {
+    problem:$('problem').value, urgency:$('urgency').value,
+    postcode:$('postcode').value.trim(), gemeente:$('gemeente').value.trim(),
+    photos:$('photos').checked, access:$('access').checked,
+    when:$('when').value.trim(), name:$('name').value.trim(), phone:$('phone').value.trim(),
+    consent:$('consent').checked,
+    dangerGas:$('dangerGas').checked, dangerFire:$('dangerFire').checked,
+    dangerWater:$('dangerWater').checked, dangerPerson:$('dangerPerson').checked, dangerCO:$('dangerCO').checked
+  };
+  const clean=t=>t.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim().slice(0,120);
+  d.gemeente=clean(d.gemeente); d.when=clean(d.when); d.name=clean(d.name);
+  const urgText={spoed:'SPOED — vandaag nog',vandaag:'vandaag of morgen',week:'deze week',planning:'geen haast, planning'}[d.urgency];
+  const msg =
+"Nieuwe aanvraag voor "+CLIENT.name+"\n\n"+
+"Probleem: "+d.problem+"\n"+
+"Dringendheid: "+urgText+"\n"+
+"Postcode: "+d.postcode+" "+d.gemeente+"\n"+
+"Foto's: "+(d.photos?"ik voeg ze hierbij toe":"nog niet toegevoegd")+"\n"+
+"Toegang hoofdkraan/zekeringkast: "+(d.access?"ja":"onbekend")+"\n"+
+"Thuis: "+d.when+"\n"+
+"Contact: "+d.name+" — "+d.phone;
+  $('preview').textContent = msg;
+
+  const v = classify(d);
+  const box = $('verdict');
+  box.className = "verdict" + (v.level==="ok" ? "" : " "+v.level);
+  box.textContent = v.text + (!d.access && v.level!=="danger" ? " Let op: toegang tot hoofdkraan/zekeringkast onbekend — vraag dit vóór vertrek." : "");
+
+  const btn = $('sendBtn');
+  const phoneOk = /^[+0-9][0-9 /.-]{7,}$/.test(d.phone);
+  const spammy = $('website').value !== "" || (Date.now()-startedAt < 3000);
+  const ready = CLIENT.whatsapp && d.consent && phoneOk && !spammy && v.level!=="danger";
+  if(ready){
+    btn.href = "https://wa.me/"+CLIENT.whatsapp+"?text="+encodeURIComponent(msg);
+    btn.removeAttribute('aria-disabled');
+    btn.textContent = "Verstuur via WhatsApp";
+  } else {
+    btn.href = "#";
+    btn.setAttribute('aria-disabled','true');
+    btn.textContent = !CLIENT.whatsapp ? "Demo — verzenden uitgeschakeld"
+      : v.level==="danger" ? "Bel eerst de hulpdiensten"
+      : !d.consent ? "Vink eerst het akkoord aan"
+      : !phoneOk ? "Controleer uw telefoonnummer"
+      : "Even geduld…";
+  }
+}
+document.querySelectorAll('select,input').forEach(el=>el.addEventListener('input',render));
+render();
+</script>
+</body>
+</html>
