@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-demo's — aanvragen zonder chaos</title>
+<style>
+  :root{--ink:#17202a;--muted:#5b6b7a;--line:#d9e2ea;--bg:#f5f8fa;--card:#fff;--accent:#0b6e4f;--accent2:#e8f4ef;--warn:#8a5a00;--warnbg:#fff4d6}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#102a43;color:#fff;padding:28px 20px} header h1{margin:0 0 8px;font-size:28px} header p{margin:0;opacity:.88;max-width:860px;line-height:1.5}
+  main{max-width:980px;margin:0 auto;padding:20px}
+  .note{background:var(--warnbg);border:1px solid #ecd28a;color:#5c4300;border-radius:12px;padding:12px 14px;margin:16px 0;line-height:1.45}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-size:15px}
+  button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 10px rgba(16,42,67,.05)}
+  h2{margin:0 0 6px;font-size:23px} h3{margin:20px 0 8px;font-size:17px}
+  .sub{color:var(--muted);line-height:1.5}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;margin:14px 0 6px}
+  select,input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400} .check input{width:auto;margin-top:3px}
+  .preview{background:#0f241c;color:#eafff3;border-radius:14px;padding:16px;white-space:pre-wrap;line-height:1.55;min-height:180px}
+  .verdict{background:var(--accent2);border:1px solid #bfe3d2;border-radius:12px;padding:12px 14px;line-height:1.5}
+  ul{line-height:1.6} .small{font-size:13px;color:var(--muted);line-height:1.5}
+  .price{font-size:20px;font-weight:800;color:var(--accent)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Aanvragen zonder chaos — mini-demo</h1>
+  <p>Probeer zelf hoe een klant in twee minuten een complete aanvraag stuurt: probleem, dringendheid, postcode en foto's. U ontvangt geen losse berichten meer, maar één gestructureerd WhatsApp-bericht waarmee u meteen kunt beslissen: bellen, plannen of vriendelijk afwijzen.</p>
+</header>
+<main>
+  <div class="note"><strong>Demo:</strong> dit is een voorbeeld met fictieve bedrijfsnamen en synthetische gegevens. Er wordt niets verzonden en er worden geen gegevens bewaard. Pas de keuzes aan en zie rechts hoe het bericht en de kwalificatie veranderen.</div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-target="devos">De Vos Verwarming — Merksem</button>
+    <button class="tab" data-target="peeters">Peeters Technics — Edegem</button>
+    <button class="tab" data-target="janssens">Electro Janssens — Hoboken</button>
+  </div>
+
+  <section id="devos" class="biz card">
+    <h2>De Vos Verwarming &amp; Sanitair</h2>
+    <p class="sub">Wat we openbaar zagen: een rustige website over vakmanschap en kwaliteitsmerken, maar op de homepage geen zichtbaar telefoonnummer, aanvraagformulier, WhatsApp, dienstenlijst of werkzone. Een klant met een lekkage moet nu eerst zoeken hoe hij u bereikt — precies op het moment dat snelheid telt.</p>
+    <h3>Wat de pilot voor De Vos concreet verandert</h3>
+    <ul>
+      <li>Google-profiel en homepage krijgen diensten, werkzone en één duidelijke aanvraagknop.</li>
+      <li>Klanten sturen foto's en postcode mee, zodat u geen onnodige verplaatsing maakt.</li>
+      <li>U ziet meteen: spoed of planning, binnen of buiten de werkzone.</li>
+    </ul>
+  </section>
+
+  <section id="peeters" class="biz card hidden">
+    <h2>Peeters Technics — Edegem</h2>
+    <p class="sub">Wat we openbaar zagen: 20 jaar ervaring in sanitaire en verwarmingsinstallaties en onderhoud van gasinstallaties, maar de homepage toont weinig: geen zichtbaar telefoonnummer, werkzone of foto's van werk in de gelezen tekst. Ervaring is uw sterkste verkoopargument — online komt ze nu nauwelijks tot haar recht.</p>
+    <h3>Wat de pilot voor Peeters Technics concreet verandert</h3>
+    <ul>
+      <li>Uw ervaring en G1-onderhoud worden zichtbaar in Google-profiel en dienstenbeschrijving.</li>
+      <li>Onderhoudsklanten kunnen in één bericht toestel, postcode en gewenst moment doorgeven.</li>
+      <li>Herhaalde onderhoudsaanvragen komen gestructureerd binnen in plaats van verspreid over telefoon en e-mail.</li>
+    </ul>
+  </section>
+
+  <section id="janssens" class="biz card hidden">
+    <h2>Electro Janssens — Hoboken</h2>
+    <p class="sub">Wat we openbaar zagen: een korte website over kleine elektrische werken, herstellingen en herkeuringen, met alleen telefoon en e-mail. Geen werkzone, formulier, WhatsApp of foto's van werk op de homepage. Voor herkeuringen is vooraf weten wat er afgekeurd is goud waard.</p>
+    <h3>Wat de pilot voor Electro Janssens concreet verandert</h3>
+    <ul>
+      <li>Klanten sturen foto van het keuringsverslag en de zekeringkast mee vóór uw bezoek.</li>
+      <li>U kunt vooraf inschatten welk materiaal nodig is en of één bezoek volstaat.</li>
+      <li>Werkzone en diensten worden zichtbaar, zodat u minder aanvragen buiten uw gebied krijgt.</li>
+    </ul>
+  </section>
+
+  <div class="card">
+    <h2>Probeer het aanvraagmechanisme</h2>
+    <p class="sub">Vul in zoals een klant dat zou doen. Rechts verschijnt het bericht dat u zou ontvangen, met een automatische kwalificatie.</p>
+    <div class="grid">
+      <div>
+        <label for="bizname">Bedrijf</label>
+        <select id="bizname">
+          <option>De Vos Verwarming &amp; Sanitair</option>
+          <option>Peeters Technics</option>
+          <option>Electro Janssens</option>
+        </select>
+
+        <label for="problem">Wat is het probleem?</label>
+        <select id="problem">
+          <option value="Lekkage">Lekkage</option>
+          <option value="Verstopping">Verstopping</option>
+          <option value="Geen warm water / verwarming valt uit">Geen warm water / verwarming valt uit</option>
+          <option value="Onderhoud cv-ketel">Onderhoud cv-ketel</option>
+          <option value="Elektrische herstelling">Elektrische herstelling</option>
+          <option value="Herkeuring elektrische installatie">Herkeuring elektrische installatie</option>
+          <option value="Andere vraag">Andere vraag</option>
+        </select>
+
+        <label for="urgency">Hoe dringend is het?</label>
+        <select id="urgency">
+          <option value="spoed">Spoed — water loopt nu / geen verwarming</option>
+          <option value="vandaag">Vandaag of morgen</option>
+          <option value="week" selected>Deze week</option>
+          <option value="planning">Geen haast — planning</option>
+        </select>
+
+        <label for="postcode">Postcode en gemeente</label>
+        <input id="postcode" value="2170 Merksem">
+
+        <label class="check"><input type="checkbox" id="photos" checked> Klant voegt 2–3 foto's toe (overzicht, detail, typeplaatje of keuringsverslag)</label>
+        <label class="check"><input type="checkbox" id="access" checked> Hoofdkraan / zekeringkast is bereikbaar</label>
+
+        <label for="when">Wanneer is de klant thuis?</label>
+        <input id="when" value="morgen tussen 9u en 12u, of donderdag na 17u">
+
+        <label for="name">Naam en telefoon</label>
+        <input id="name" value="Jan Peeters — 0470 00 00 00">
+      </div>
+      <div>
+        <h3>Bericht dat u ontvangt</h3>
+        <div class="preview" id="preview"></div>
+        <h3>Kwalificatie voor u</h3>
+        <div class="verdict" id="verdict"></div>
+        <p class="small">In de echte pilot komt dit bericht via WhatsApp of e-mail bij u terecht, met de foto's erbij. U beslist zelf wat u ermee doet; er wordt niets automatisch naar klanten gestuurd.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>De pilot</h2>
+    <p><span class="price">99 €</span> — eenmalig, klaar binnen 7 dagen. Google-profiel en dienstenbeschrijving op orde, aanvraagformulier met foto's, WhatsApp-sjablonen, antwoorden op reviews en een eenvoudige opvolgtabel.</p>
+    <p class="sub">Geen advertentiebudget, geen lang contract, geen belofte van een aantal aanvragen. Wel: minder heen-en-weer berichten, minder onnodige verplaatsingen en aanvragen waarmee u meteen aan de slag kunt. Eén extra goed gekwalificeerde opdracht verdient de pilot terug.</p>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function render(){
+  const biz=$('bizname').value, problem=$('problem').value, urg=$('urgency').value;
+  const urgText={spoed:'SPOED — vandaag nog',vandaag:'vandaag of morgen',week:'deze week',planning:'geen haast, planning'}[urg];
+  const photos=$('photos').checked, access=$('access').checked;
+  $('preview').textContent =
+`Nieuwe aanvraag voor ${biz}
+
+Probleem: ${problem}
+Dringendheid: ${urgText}
+Adreszone: ${$('postcode').value}
+Foto's: ${photos?'bijgevoegd (overzicht + detail)':'nog niet toegevoegd'}
+Toegang hoofdkraan/zekeringkast: ${access?'ja':'onbekend'}
+Klant thuis: ${$('when').value}
+Contact: ${$('name').value}`;
+  let v;
+  if(urg==='spoed'&&photos){v='<strong>Prioriteit: bel binnen 15 minuten</strong> (tijdens werkuren). Spoed + foto\'s + postcode = u kunt meteen inschatten of u moet vertrekken en wat u meeneemt.';}
+  else if(photos){v='<strong>Planbaar:</strong> stel twee bezoekmomenten voor en geef een richtprijs. Alle info om voorbereid te komen is aanwezig.';}
+  else{v='<strong>Eerst info vragen:</strong> stuur het sjabloon dat om 2–3 foto\'s en de postcode vraagt. Zo vermijdt u een verplaatsing zonder te weten wat er speelt.';}
+  if(!access){v+='<br>Let op: toegang tot hoofdkraan/zekeringkast is onbekend — vraag dit vóór vertrek.';}
+  $('verdict').innerHTML=v;
+}
+document.querySelectorAll('select,input').forEach(el=>el.addEventListener('input',render));
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.biz').forEach(s=>s.classList.add('hidden'));
+  $(btn.dataset.target).classList.remove('hidden');
+  const map={devos:'De Vos Verwarming & Sanitair',peeters:'Peeters Technics',janssens:'Electro Janssens'};
+  const pc={devos:'2170 Merksem',peeters:'2650 Edegem',janssens:'2660 Hoboken'};
+  $('bizname').value=map[btn.dataset.target];
+  $('postcode').value=pc[btn.dataset.target];
+  render();
+}));
+render();
+</script>
+</body>
+</html>
